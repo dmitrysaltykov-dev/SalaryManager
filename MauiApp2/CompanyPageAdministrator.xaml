@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.CompanyPageAdministrator"
+             Title="">
+    <StackLayout>
+        <Button Text="Добавить организацию" Clicked="OnAddCompanyClicked" />
+        <ListView x:Name="CompanyListView" ItemSelected="OnCompanySelected">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <StackLayout>
+                            <Label Text="{Binding CompanyName}" 
+                                   FontSize="Large" 
+                                   Padding="10">
+                                <FlyoutBase.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Удалить" 
+                                                        Clicked="OnDeleteCompanyClicked" 
+                                                        CommandParameter="{Binding CompanyId}" />
+                                    </MenuFlyout>
+                                </FlyoutBase.ContextFlyout>
+                            </Label>
+                        </StackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackLayout>
+</ContentPage>
+

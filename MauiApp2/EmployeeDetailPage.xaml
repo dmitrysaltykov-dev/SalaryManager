@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.EmployeeDetailPage"
+             NavigationPage.HasNavigationBar="False">
+    <AbsoluteLayout>
+        <!-- Основное содержимое страницы -->
+        <StackLayout AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackLayout Grid.Row="0" Grid.Column="0" Padding="10">
+                    <Label Text="Информация о сотруднике:" FontSize="Small" />
+                    <Label x:Name="EmployeeInfoLabel" FontSize="Small" TextColor="Gray" />
+                </StackLayout>
+
+                <Button Grid.Row="0" Grid.Column="1" Text="✎" FontSize="Medium" Background="Black" Clicked="OnEditEmployeeClicked"
+                        VerticalOptions="Center" HorizontalOptions="End" Margin="0,0,10,0" />
+            </Grid>
+
+            <!-- Информация о ЗП -->
+            <StackLayout Padding="10">
+                <Label Text="Информация о ЗП:" FontSize="Small" />
+                <Label x:Name="SalaryInfoLabel" FontSize="Small" TextColor="Gray" />
+            </StackLayout>
+
+            <Button Text="Настроить ЗП" Clicked="OnConfigureSalaryClicked" />
+
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center">
+                <Picker x:Name="ReportPeriodPicker" WidthRequest="100" Margin="10,0,0,0" SelectedIndexChanged="OnReportPeriodChanged">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Месяц</x:String>
+                            <x:String>Год</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+                <Picker x:Name="ReportSpecificPicker" WidthRequest="100" Margin="10,0,0,0"/>
+            </StackLayout>
+
+            <Button Text="Создать отчет" Clicked="OnCreateReportClicked" />
+        </StackLayout>
+
+        <!-- Затемнение для остальных элементов -->
+        <BoxView Color="Black" Opacity="0.5" IsVisible="False" x:Name="Overlay" AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All" />
+
+        <!-- Блок редактирования информации о сотруднике -->
+        <Border x:Name="EditEmployeePanel" HeightRequest="500" WidthRequest="400" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="Black" StrokeShape="RoundRectangle 10, 10, 10, 10" IsVisible="False"
+               AbsoluteLayout.LayoutBounds="0.5, 0.5, -1, -1" AbsoluteLayout.LayoutFlags="PositionProportional">
+            <ScrollView>
+            <StackLayout>
+                <Label Text="Редактирование" FontSize="Large" HorizontalTextAlignment="Center" />
+                <Label Text="Имя сотрудника" FontSize="Small" Padding="10, 20, 0, 10" />
+                <Entry x:Name="EditEmployeeName" Placeholder="Введите имя сотрудника" Background= "#333333"/>
+
+                <Label Text="Возраст" FontSize="Small" Padding="10, 20, 0, 10" />
+                <Entry x:Name="EditEmployeeAge" Placeholder="Введите возраст сотрудника" Background= "#333333"/>
+
+                <Label Text="Должность сотрудника" FontSize="Small" Padding="10, 20, 0, 10" />
+                <Entry x:Name="EditEmployeePosition" Placeholder="Введите должность сотрудника" Background= "#333333"/>
+
+                <Label Text="Стаж" FontSize="Small" Padding="10, 20, 0, 10" />
+                <Entry x:Name="EditEmployeeExperience" Placeholder="Введите стаж сотрудника" Background= "#333333"/>
+
+                <Label Text="Описание" FontSize="Small" Padding="10, 20, 0, 10" />
+                <Entry x:Name="EditEmployeeDescription" Placeholder="Введите описание сотрудника" Background= "#333333"/>
+
+                <Button Text="Сохранить" Clicked="OnSaveEmployeeClicked" />
+            </StackLayout>
+            </ScrollView>
+        </Border>
+
+        <!-- Блок настройки ЗП -->
+        <Border x:Name="EditSalaryPanel" HeightRequest="500" WidthRequest="400" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="Black" StrokeShape="RoundRectangle 10, 10, 10, 10" IsVisible="False"
+               AbsoluteLayout.LayoutBounds="0.5, 0.5, -1, -1" AbsoluteLayout.LayoutFlags="PositionProportional">
+            <ScrollView>
+                <StackLayout>
+                    <Label Text="Настройка ЗП" FontSize="Large" HorizontalTextAlignment="Center" />
+
+                    <Label Text="Тип оплаты" FontSize="Small" Padding="10, 20, 0, 10" />
+                    <Picker x:Name="PaymentType" Background= "#333333">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Оклад</x:String>
+                                <x:String>Почасовая оплата</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Entry x:Name="PaymentAmount" Placeholder="Введите сумму" Background= "#333333"/>
+
+                    <Label Text="Тип премии" FontSize="Small" Padding="10, 20, 0, 10" />
+                    <Picker x:Name="BonusType" Background= "#333333">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Премия фиксированная</x:String>
+                                <x:String>Премия множитель</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Entry x:Name="BonusAmount" Placeholder="Введите сумму премии или множитель" Background= "#333333"/>
+
+                    <Label Text="График" FontSize="Small" Padding="10, 20, 0, 10" />
+                    <StackLayout Orientation="Horizontal">
+                        <Entry x:Name="WorkDays" Placeholder="Рабочие дни" WidthRequest="150" Background= "#333333"/>
+                        <Label Text="/" VerticalOptions="Center" HorizontalOptions="Center"/>
+                        <Entry x:Name="OffDays" Placeholder="Выходные дни" WidthRequest="150" Background= "#333333"/>
+                    </StackLayout>
+
+                    <Label Text="Количество рабочих часов в день" FontSize="Small" Padding="10, 20, 0, 10" />
+                    <Entry x:Name="DailyWorkHours" Placeholder="Введите количество часов" Background= "#333333"/>
+
+                    <!-- Выбор даты начала работы -->
+                    <Label x:Name="label" Text="Выберите дату начала работы" />
+                    <DatePicker Format="d" DateSelected="DateSelected" />
+
+                    <Button Text="Сохранить" Clicked="OnSaveSalaryClicked" />
+                </StackLayout>
+            </ScrollView>
+        </Border>
+
+        <!-- Окно отчета -->
+        <Border x:Name="ReportPanel" HeightRequest="500" WidthRequest="400" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="Black" StrokeShape="RoundRectangle 10, 10, 10, 10" IsVisible="False"
+               AbsoluteLayout.LayoutBounds="0.5, 0.5, -1, -1" AbsoluteLayout.LayoutFlags="PositionProportional">
+            <ScrollView>
+                <StackLayout>
+                    <Label Text="Отчет о доходах" FontSize="Large" HorizontalTextAlignment="Center" />
+                    <Label x:Name="ReportContent" FontSize="Small" Padding="10, 20, 0, 10" />
+
+                    <Button Text="Скачать" Clicked="OnDownloadReportClicked" Margin="10" />
+                    <Button Text="Закрыть" Clicked="OnCloseReportPanelClicked" Margin="10" />
+
+                </StackLayout>
+            </ScrollView>
+        </Border>
+    </AbsoluteLayout>
+</ContentPage>

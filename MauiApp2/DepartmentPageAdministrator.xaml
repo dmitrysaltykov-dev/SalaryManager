@@ -1,0 +1,68 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.DepartmentPageAdministrator"
+             NavigationPage.HasNavigationBar="False">
+    <AbsoluteLayout>
+        <!-- Основное содержимое страницы -->
+        <StackLayout AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackLayout Grid.Row="0" Grid.Column="0" Padding="10">
+                    <Label Text="Информация об организации:" FontSize="Small" />
+                    <Label x:Name="CompanyInfoLabel" FontSize="Small" TextColor="Gray" />
+                </StackLayout>
+
+                <Button Grid.Row="0" Grid.Column="1" Text="✎" FontSize="Medium" Background="Black" Clicked="OnEditCompanyClicked"
+                        VerticalOptions="Center" HorizontalOptions="End" Margin="0,0,10,0" />
+            </Grid>
+
+            <Button Text="Добавить отдел" Clicked="OnAddDepartmentClicked" />
+
+            <ListView x:Name="DepartmentListView" ItemSelected="OnDepartmentSelected">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout>
+                                <Label Text="{Binding DepartmentName}"
+                                       FontSize="Large"
+                                       Padding="10"/>
+                                <FlyoutBase.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Удалить" 
+                                                        Clicked="OnDeleteDepartmentClicked" 
+                                                        CommandParameter="{Binding DepartmentId}" />
+                                    </MenuFlyout>
+                                </FlyoutBase.ContextFlyout>
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
+
+        <!-- Затемнение для остальных элементов -->
+        <BoxView Color="Black" Opacity="0.5" IsVisible="False" x:Name="Overlay" AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All" />
+
+        <!-- Блок редактирования -->
+        <Border x:Name="EditCompanyPanel" HeightRequest="500" WidthRequest="400" VerticalOptions="Center" HorizontalOptions="Center" BackgroundColor="Black" StrokeShape="RoundRectangle 10, 10, 10, 10" IsVisible="False"
+               AbsoluteLayout.LayoutBounds="0.5, 0.5, -1, -1" AbsoluteLayout.LayoutFlags="PositionProportional">
+            <StackLayout>
+                <Label Text="Редактирование" FontSize="Large" HorizontalTextAlignment="Center" />
+                <Label Text="Название компании" FontSize="Small" Padding="10, 40, 0, 10" />
+                <Entry x:Name="EditCompanyName" Placeholder="Введите название компании" Background= "#333333"/>
+
+                <Label Text="Описание компании" FontSize="Small" Padding="10, 20, 0, 10" />
+                <Entry x:Name="EditCompanyDescription" Placeholder="Введите описание компании" Background= "#333333"/>
+
+                <Button Text="Сохранить" Clicked="OnSaveCompanyClicked" />
+            </StackLayout>
+        </Border>
+    </AbsoluteLayout>
+</ContentPage>
